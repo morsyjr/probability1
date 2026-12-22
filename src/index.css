@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Inter:Regular'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter:Medium'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter:Semi Bold'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter:Bold'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Inter:Black'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Fraunces:Bold'; src: url('https://static.figma.com/font/Fraunces_SOFT_WONK_opsz_wght__1') format('woff2'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Fraunces:SemiBold'; src: url('https://static.figma.com/font/Fraunces_SOFT_WONK_opsz_wght__1') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Poppins:Regular'; src: url('https://static.figma.com/font/Poppins-Regular_6') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Work Sans:Regular'; src: url('https://static.figma.com/font/WorkSans_wght__2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+
+@theme {
+  --font-regular: 'Inter:Regular', sans-serif;
+  --font-medium: 'Inter:Medium', sans-serif;
+  --font-semibold: 'Inter:Semi Bold', sans-serif;
+  --font-bold: 'Inter:Bold', sans-serif;
+  --font-black: 'Inter:Black', sans-serif;
+  --color-ink: #172b4d;
+  --color-muted: #526175;
+  --color-canvas: #f5f7fb;
+  --color-line: #dde3ec;
+  --color-divider: #c7d9df;
+  --color-soft: #eff4ff;
+  --color-primary: #2563eb;
+  --color-link: #137fec;
+  --color-danger: #b42318;
+  --color-success: #15803d;
+}
+
+@utility scaled-icon {
+  & > img { zoom: calc(1rem / 16px); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 960px) {
+    html { font-size: clamp(11px, 1.111111vw, 16px); }
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-regular);
+  }
+
+  strong { font-family: var(--font-bold); }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
